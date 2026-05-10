@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moje Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+body{
+background:#0f172a;
+color:#e2e8f0;
+overflow-x:hidden;
+}
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(15,23,42,0.8);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+z-index:1000;
+}
+header h1{font-size:20px;}
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:#94a3b8;
+transition:0.3s;
+}
+nav a:hover{color:#38bdf8;}
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:radial-gradient(circle at top,#1e293b,#0f172a);
+padding:20px;
+}
+.hero h2{font-size:48px;}
+.hero span{color:#38bdf8;}
+.hero p{margin-top:15px;color:#94a3b8;max-width:600px;}
+.btn{
+padding:10px 16px;
+background:#38bdf8;
+color:#0f172a;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+.btn:hover{transform:scale(1.05);background:#0ea5e9;}
+section{padding:100px 50px;}
+.about,.projects,.contact{max-width:1000px;margin:auto;}
+h2.section-title{font-size:32px;margin-bottom:20px;}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+transition:0.3s;
+}
+.card:hover{transform:translateY(-5px);}
+.todo-list li{
+background:#0f172a;
+padding:10px;
+border-radius:8px;
+margin-top:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.todo-list span{cursor:pointer;color:#f87171;}
+input{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:none;
+margin-bottom:10px;
+}
+.calc-display{
+background:#0f172a;
+padding:10px;
+border-radius:8px;
+margin-bottom:10px;
+text-align:right;
+font-size:18px;
+}
+.calc-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+.calc-grid button{
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#334155;
+color:#fff;
+}
+.calc-grid button:hover{background:#475569;}
+footer{text-align:center;padding:30px;color:#64748b;}
+</style>
+</head>
+<body>
+<header>
+<h1>Moje Portfolio</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">O mnie</a>
+<a href="#projects">Projekty</a>
+<a href="#contact">Kontakt</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>Cześć, jestem <span>Dawid</span></h2>
+<p>Tworzę nowoczesne strony i aplikacje webowe.</p>
+</section>
+
+<section class="about" id="about">
+<h2 class="section-title">O mnie</h2>
+<div class="card">
+<p style="color:#94a3b8; line-height:1.6;">
+Jestem uczniem technikum informatycznego z certyfikatem INF.02. 
+Specjalizuję się w tworzeniu nowoczesnych stron internetowych oraz aplikacji webowych w HTML, CSS i JavaScript.<br><br>
+Lubię budować projekty od podstaw — od prostych stron wizytówek po interaktywne aplikacje jak ToDo listy czy kalkulatory. 
+Stale rozwijam swoje umiejętności i tworzę projekty do portfolio oraz przyszłych zleceń.
+</p>
+</div>
+</section>
+
+<section class="projects" id="projects">
+<h2 class="section-title">Dashboard projektów</h2>
+<div class="cards">
+
+<div class="card">
+<h3>ToDo App</h3>
+<input id="taskInput" placeholder="Dodaj zadanie" />
+<button class="btn" onclick="addTask()">Dodaj</button>
+<ul id="todoList" class="todo-list"></ul>
+</div>
+
+<div class="card">
+<h3>Kalkulator</h3>
+<div id="display" class="calc-display">0</div>
+<div class="calc-grid">
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">/</button>
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">*</button>
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">-</button>
+<button onclick="press('0')">0</button>
+<button onclick="clearCalc()">C</button>
+<button onclick="calc()">=</button>
+<button onclick="press('+')">+</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title">Kontakt</h2>
+<p>sobieszynskid@gmail.com</p>
+</section>
+
+<footer>© 2026 Portfolio</footer>
+
+<script>
+function addTask(){
+const input=document.getElementById('taskInput');
+if(!input.value.trim())return;
+const li=document.createElement('li');
+li.innerHTML=input.value+" <span onclick='this.parentElement.remove()'>✖</span>";
+document.getElementById('todoList').appendChild(li);
+input.value="";
+}
+
+let current="";
+function press(v){
+current+=v;
+document.getElementById('display').innerText=current;
+}
+function clearCalc(){
+current="";
+document.getElementById('display').innerText="0";
+}
+function calc(){
+try{
+current=eval(current).toString();
+document.getElementById('display').innerText=current;
+}catch{
+document.getElementById('display').innerText="Error";
+current="";
+}
+}
+</script>
+</body>
+</h
